@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SkillEngine — Investor Demo
 
-## Getting Started
+**"The student's knowledge IS the game engine."**
 
-First, run the development server:
+A cheat-proof adaptive assessment platform that turns every test into a personalized physics simulation. Students prove understanding by solving real-world scenarios — not by memorizing answers.
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No internet, backend, or API keys required — everything runs locally.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What This Demo Shows
 
-## Learn More
+| Page | Route | Description |
+|------|-------|-------------|
+| **Landing** | `/` | Hero, value props, how-it-works |
+| **Demo Playground** | `/demo` | Interactive simulation — the core product experience |
+| **Teacher Dashboard** | `/teacher` | Class overview with skill profiles, cheat resistance scores |
+| **Student Profile** | `/student` | Individual skill map, achievements, personalized next missions |
 
-To learn more about Next.js, take a look at the following resources:
+### Demo Playground Flow
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Choose** subject, topic, and world/theme (sidebar)
+2. **Knowledge Check** — self-assess skills → Mock AI calibrates difficulty
+3. **Set Parameters** — sliders or Function Mode (safe parser, no `eval`)
+4. **Launch** — watch the real-time trajectory animation
+5. **Iterate** — 2 attempts, like free throws
+6. **Skill Signal** — multi-dimensional assessment replaces single grade
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Investor Mode
 
-## Deploy on Vercel
+Toggle "Investor Mode" in the navbar to see contextual business insights next to each feature.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js 14** (App Router) + TypeScript
+- **TailwindCSS** — dark premium theme
+- **Framer Motion** — animations
+- **Zustand** — state management
+- **Recharts** — charts (radar, bar)
+- **Custom safe parser** — no `eval`, supports `+`, `-`, `*`, `/`, `^`, parentheses, predefined variables
+
+## Project Structure
+
+```
+src/
+├── app/           # Pages (landing, demo, teacher, student)
+├── components/    # UI components by feature
+│   ├── landing/
+│   ├── demo/
+│   ├── teacher/
+│   ├── student/
+│   └── shared/
+├── data/          # Mock data (students, subjects, worlds)
+├── lib/           # Physics engine + safe expression parser
+└── store/         # Zustand global state
+```
