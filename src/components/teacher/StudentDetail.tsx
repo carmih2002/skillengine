@@ -1,6 +1,8 @@
 "use client";
+import dynamic from "next/dynamic";
 import { MockStudent, skillLabels } from "@/data/mock";
-import { RadarChart, Radar, PolarGrid, PolarAngleAxis, ResponsiveContainer } from "recharts";
+
+const RadarChartWrapper = dynamic(() => import("../shared/RadarChartWrapper"), { ssr: false });
 
 interface Props {
   student: MockStudent;
@@ -20,26 +22,18 @@ export default function StudentDetail({ student }: Props) {
         </div>
         <div>
           <h3 className="text-lg font-semibold">{student.name}</h3>
-          <p className="text-sm text-white/40">Hobby: {student.hobby} · Improvement: +{student.improvementRate}%</p>
+          <p className="text-sm text-white/40">Hobby: {student.hobby} &middot; Improvement: +{student.improvementRate}%</p>
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Skill Radar */}
         <div>
           <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/30">Skill Profile</h4>
           <div className="h-56">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart data={radarData}>
-                <PolarGrid stroke="rgba(255,255,255,0.08)" />
-                <PolarAngleAxis dataKey="skill" tick={{ fill: "rgba(255,255,255,0.35)", fontSize: 10 }} />
-                <Radar dataKey="value" fill="#8b5cf6" fillOpacity={0.3} stroke="#a78bfa" strokeWidth={2} />
-              </RadarChart>
-            </ResponsiveContainer>
+            <RadarChartWrapper data={radarData} />
           </div>
         </div>
 
-        {/* Attempt Timeline */}
         <div>
           <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/30">Attempt Timeline</h4>
           <div className="space-y-3">
@@ -55,12 +49,12 @@ export default function StudentDetail({ student }: Props) {
                 </div>
                 <div className="grid grid-cols-3 gap-3 text-xs">
                   <div>
-                    <span className="text-white/30">v₀</span>
+                    <span className="text-white/30">v&#8320;</span>
                     <p className="font-mono text-white/70">{a.v0} m/s</p>
                   </div>
                   <div>
-                    <span className="text-white/30">θ</span>
-                    <p className="font-mono text-white/70">{a.theta}°</p>
+                    <span className="text-white/30">&theta;</span>
+                    <p className="font-mono text-white/70">{a.theta}&deg;</p>
                   </div>
                   <div>
                     <span className="text-white/30">Error</span>

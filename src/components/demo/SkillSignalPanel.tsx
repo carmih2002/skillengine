@@ -1,8 +1,10 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useStore } from "@/store/useStore";
 import { motion, AnimatePresence } from "framer-motion";
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from "recharts";
 import InvestorBadge from "../shared/InvestorBadge";
+
+const RechartsBar = dynamic(() => import("./SkillSignalChart"), { ssr: false });
 
 export default function SkillSignalPanel() {
   const { skillSignal, attempts } = useStore();
@@ -10,9 +12,9 @@ export default function SkillSignalPanel() {
   if (!skillSignal) return null;
 
   const signalData = [
-    { name: "Model\nAccuracy", value: Math.round(skillSignal.modelAccuracy * 100), color: "#3b82f6" },
-    { name: "Iteration\nQuality", value: Math.round(skillSignal.iterationQuality * 100), color: "#8b5cf6" },
-    { name: "Physics\nUnderstanding", value: Math.round(skillSignal.physicsUnderstanding * 100), color: "#06b6d4" },
+    { name: "Model Accuracy", value: Math.round(skillSignal.modelAccuracy * 100), color: "#3b82f6" },
+    { name: "Iteration Quality", value: Math.round(skillSignal.iterationQuality * 100), color: "#8b5cf6" },
+    { name: "Physics Understanding", value: Math.round(skillSignal.physicsUnderstanding * 100), color: "#06b6d4" },
   ];
 
   const errorData = attempts.map((a, i) => ({
@@ -31,26 +33,8 @@ export default function SkillSignalPanel() {
           Skill Signal
         </h3>
 
-        <div className="h-44">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={signalData} barCategoryGap="30%">
-              <XAxis
-                dataKey="name"
-                tick={{ fill: "rgba(255,255,255,0.35)", fontSize: 10 }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <YAxis domain={[0, 100]} hide />
-              <Bar dataKey="value" radius={[6, 6, 0, 0]}>
-                {signalData.map((d, i) => (
-                  <Cell key={i} fill={d.color} fillOpacity={0.7} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+        <RechartsBar data={signalData} />
 
-        {/* Error between attempts */}
         {errorData.length >= 2 && (
           <div className="mt-4">
             <p className="mb-2 text-xs text-white/30">Error distance by attempt</p>
@@ -65,15 +49,13 @@ export default function SkillSignalPanel() {
                   <span className="text-xs font-mono text-white/50">{d.error}m</span>
                 </div>
               ))}
-              {errorData.length >= 2 && (
-                <div className="ml-2 text-xs">
-                  {errorData[1].error < errorData[0].error ? (
-                    <span className="text-green-400">Improved!</span>
-                  ) : (
-                    <span className="text-red-400">Regressed</span>
-                  )}
-                </div>
-              )}
+              <div className="ml-2 text-xs">
+                {errorData[1].error < errorData[0].error ? (
+                  <span className="text-green-400">Improved!</span>
+                ) : (
+                  <span className="text-red-400">Regressed</span>
+                )}
+              </div>
             </div>
           </div>
         )}
